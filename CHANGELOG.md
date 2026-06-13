@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to **Rebound — Partner**. Format follows
+[Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
+
+## [0.1.0] — 2026-06-13
+
+First live agent/spot app (Phase 5) against the canonical Convex backend.
+
+### Added
+- **Expo + Expo Router + RN-Web** app, white-labelled from `tenants.theme` (E1); demo-mode agent.
+- **Onboarding** (content-driven, E2).
+- **Job queue** — open/active jobs with earnings and assignment.
+- **Job detail** — accept; advance through the **reservation state machine** (server-validated);
+  **Navigate via Google Maps / Waze** (E7); **QR handover** for pickup/return; **live location
+  broadcast** + Leaflet/OSM map; **chat** with the traveller (resource-scoped).
+- **Earnings** — take-rate payouts per completed job, by currency.
+- **Settings** — Maps/Waze choice, replay onboarding.
+- Showcase README with screenshots from the live backend; release ZIP workflow.
+
+### Backend (in the canonical repo)
+- `partner.ts` (queue / getJob / acceptJob / advanceStatus / broadcastLocation / earnings),
+  `chat.ts` (resource-scoped), `users.getDemoAgent`; seeded partner onboarding + a guided tour.

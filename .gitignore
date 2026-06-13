@@ -8,3 +8,8 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# Versioned release ZIPs (delivered, not committed)
+/releases/
+expo-env.d.ts
+.expo/

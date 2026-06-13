@@ -1,61 +1,80 @@
 <div align="center">
 
-# Rebound — Partner App (Storage / Agent)
+# Rebound — Partner (Agent / Spot) App
 
-### The operational arm of the Rebound rescue-kit network.
+### The on-the-ground app for the people who get rescue kits to travellers.
 
-The mobile app for **spot staff and delivery agents**: accept reservations, scan kits in
-and out, broadcast live location on deliveries, chat with travellers, and manage inventory.
+Spot staff and delivery agents accept jobs, hand over and return kits via QR, navigate with
+Google Maps **or** Waze, broadcast live location, chat with the traveller, and track earnings.
 
-![Status](https://img.shields.io/badge/status-Phase%205%20(planned)-6E7079)
+![Status](https://img.shields.io/badge/status-Phase%205%20%E2%80%94%20live%20demo-5B52F0)
 ![Platform](https://img.shields.io/badge/platform-Expo%20%2B%20React%20Native-000020)
 ![Backend](https://img.shields.io/badge/backend-Convex%20(shared)-4F46E5)
-![Contract](https://img.shields.io/badge/contract-%40rebound%2Fapi-5B52F0)
+![RBAC](https://img.shields.io/badge/RBAC-server--enforced-1E8A5F)
 
 </div>
 
-> **Satellite app.** This repo is a thin, type-safe client of the **Convex backend owned by
-> [`travel-rescue-customer`](https://github.com/plinkdev1/travel-rescue-customer)** (the
-> canonical repo). It consumes the published `@rebound/api` contract + `@rebound/ui` tokens —
-> it does **not** define schema.
+> **Satellite app.** A client of the **Convex backend owned by
+> [`travel-rescue-customer`](https://github.com/plinkdev1/travel-rescue-customer)** (canonical).
+> Every job action (accept, advance status, broadcast, chat) is RBAC-guarded server-side and
+> routes reservation status changes through the shared **state machine**.
 
 ## What is Rebound?
 
-Rebound is the **inverse of Bounce**: on-demand rental of pre-packed emergency "rescue kit"
-bags for travellers who've lost access to their belongings. The network reuses local
-infrastructure (cafés/shops/hotels/lockers) as **spots** that dispense and receive kits.
-This app is what the people running those spots — and the agents delivering kits — use.
-See the canonical repo for full product context.
+The **inverse of Bounce** — on-demand rental of pre-packed emergency "rescue kit" bags. This is
+the agent/spot app of the ecosystem; full product context lives in the canonical repo.
 
-## The ecosystem
+## Screenshots
 
-| App | Persona | Platform | Repo |
-|-----|---------|----------|------|
-| Customer | Traveller in need | Expo | `travel-rescue-customer` *(canonical — owns Convex)* |
-| **Partner** | **Spot staff / agents** | **Expo** | **this repo** |
-| Admin + Merchant | Ops + brand partners | Next.js | `travel-rescue-admin` |
+> Captured from the **Expo web export against the live seeded backend** (real Lisbon job, map + chat).
 
-## Planned features
+| Onboarding | Queue | Job (navigate · QR · live map · chat) |
+|:---:|:---:|:---:|
+| ![Onboarding](./docs/screenshots/01-onboarding.png) | ![Queue](./docs/screenshots/02-queue.png) | ![Job](./docs/screenshots/03-job.png) |
+| **Earnings** | **Settings (Maps/Waze)** | |
+| ![Earnings](./docs/screenshots/04-earnings.png) | ![Settings](./docs/screenshots/05-settings.png) | |
 
-- 📋 **Today's queue** — handovers & returns; toggle online/available; capacity by tier
-- ✅ **Accept / decline** incoming reservations (spot or delivery) with full order detail
-- 📷 **Scan QR** to hand over a kit (`→ active`) and to receive returns + log condition
-- 🚚 **Delivery mode** — turn-by-turn nav (**Google Maps or Waze**, user choice), live location broadcast, status updates
-- 💬 **In-app chat** with the traveller (real-time via Convex)
-- 📦 **Inventory & servicing** — mark kits dirty/serviced, request laundry/repair jobs
-- 💸 **Earnings** — per-handover/per-delivery, payout status
-- 🧭 **Onboarding + replayable guided tours** · 🎨 **white-label theming** · 🌐 i18n
+## Features (live)
+
+- 🧭 **Onboarding** (content-driven, E2) + white-label theme read from `tenants.theme` (E1).
+- 📋 **Job queue** — open/active jobs, nearest first, with per-job earnings and "assigned to you".
+- ✅ **Accept & fulfil** — accept a job, then advance it through the **reservation state machine**
+  (dispatched → picked up → active → return → returned); illegal transitions are rejected server-side.
+- 🗺️ **Navigate** — one tap to **Google Maps or Waze** (user setting, E7) to the spot or delivery address.
+- 📦 **QR handover** — scan to hand over and to process returns (releases the deposit).
+- 📍 **Live tracking** — broadcast location during delivery; the customer app tracks it in real time (Leaflet/OSM map).
+- 💬 **Chat** — message the traveller (resource-scoped: only the job's customer + agent).
+- 💸 **Earnings** — take-rate payouts per completed job, by currency.
 
 ## Tech stack
 
-Expo + Expo Router · Convex (shared, real-time) · `@rebound/api` (typed client) ·
-`@rebound/ui` (design tokens) · Expo Push notifications · Google Maps / Waze deep-links.
+Expo + Expo Router + React Native Web · Convex (`convex/react`, shared real-time backend) ·
+Leaflet/OpenStreetMap (web map) · Zustand · TypeScript. Design tokens are vendored from
+`@rebound/ui` (the satellite will consume the published package once it ships).
 
-## Status
+## Getting started
 
-⏳ **Phase 5** in the [ecosystem roadmap](https://github.com/plinkdev1/travel-rescue-customer/blob/main/ROADMAP.md).
-The customer app (Phases 0–3) and the shared backend are built first; this app is scaffolded
-once `@rebound/api` is published. UI screenshots will be added here per release.
+```bash
+# 1) Start the canonical backend (from the travel-rescue-customer repo):
+#    CONVEX_AGENT_MODE=anonymous pnpm --filter @rebound/backend dev   # http://127.0.0.1:3210
+#    pnpm --filter @rebound/backend seed
+
+# 2) Run the agent app (this repo):
+pnpm install
+EXPO_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 npx expo start --web
+```
+
+Sign-in is demo-mode (resolves the seeded `agent` user) until Convex Auth lands; the RBAC checks
+behind every action are already real.
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `pnpm web` | Run the app (Expo web) |
+| `pnpm export:web` | Export the web build to `dist/` |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm release` | Build a versioned source ZIP into `releases/` |
 
 ## License
 
