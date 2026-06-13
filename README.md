@@ -45,6 +45,7 @@ the agent/spot app of the ecosystem; full product context lives in the canonical
 - 📍 **Live tracking** — broadcast location during delivery; the customer app tracks it in real time (Leaflet/OSM map).
 - 💬 **Chat** — message the traveller (resource-scoped: only the job's customer + agent).
 - 💸 **Earnings** — take-rate payouts per completed job, by currency.
+- 🧰 **Provider type** — choose **fixed spot** vs **flexible agent** and the **capabilities** you offer (handover / intake / delivery / pickup / storage); each gates the fees you can earn (E10).
 
 ## Tech stack
 

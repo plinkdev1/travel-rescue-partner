@@ -3,6 +3,15 @@
 All notable changes to **Rebound — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.2.0] — 2026-06-13
+
+Provider types (E10).
+
+### Added
+- **Profile & settings**: choose **fixed spot vs flexible agent** and toggle **capabilities**
+  (handover / intake / delivery / pickup / storage) — each gates the fees you earn. Shows rating +
+  status. Backed by `partner.myProfile` / `partner.updateProfile`.
+
 ## [0.1.0] — 2026-06-13
 
 First live agent/spot app (Phase 5) against the canonical Convex backend.

@@ -1,11 +1,22 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import { useMutation, useQuery } from "convex/react";
+import { api } from "../lib/api";
 import { useTheme } from "../lib/theme";
 import { Header } from "../components/Header";
-import { Body, Card, Heading } from "../components/ui";
+import { Body, Button, Card, Heading, Pill } from "../components/ui";
 import { useAppStore } from "../store/appStore";
+
+type Cap = "handover" | "intake" | "delivery" | "pickup" | "storage";
+const ALL_CAPS: { key: Cap; label: string; hint: string }[] = [
+  { key: "handover", label: "Handover", hint: "Dispense sealed kits to customers" },
+  { key: "intake", label: "Intake (returns)", hint: "Take used kits back" },
+  { key: "delivery", label: "Delivery", hint: "Deliver kits to customers" },
+  { key: "pickup", label: "Pickup", hint: "Collect returns from customers" },
+  { key: "storage", label: "Storage", hint: "Hold inventory at your location" },
+];
 
 function RadioRow({ icon, label, selected, onPress }: { icon: React.ComponentProps<typeof Ionicons>["name"]; label: string; selected: boolean; onPress: () => void }) {
   const t = useTheme();
@@ -22,11 +33,73 @@ export default function Settings() {
   const t = useTheme();
   const router = useRouter();
   const { mapsProvider, setMapsProvider, setOnboardingComplete } = useAppStore();
+  const agent = useQuery(api.users.getDemoAgent, {});
+  const profile = useQuery(api.partner.myProfile, agent ? { agentId: agent._id } : "skip");
+  const update = useMutation(api.partner.updateProfile);
+
+  const [type, setType] = useState<"spot" | "agent">("agent");
+  const [caps, setCaps] = useState<Cap[]>([]);
+  const [saved, setSaved] = useState(false);
+  const [init, setInit] = useState(false);
+  useEffect(() => {
+    if (!init && profile?.providerProfile) {
+      setType(profile.providerProfile.type === "spot" ? "spot" : "agent");
+      setCaps(profile.providerProfile.capabilities as Cap[]);
+      setInit(true);
+    }
+  }, [profile, init]);
+
+  const toggleCap = (c: Cap) => setCaps((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
+  const save = async () => {
+    if (!agent) return;
+    await update({ actorAgentId: agent._id, type, capabilities: caps });
+    setSaved(true);
+    setTimeout(() => setSaved(false), 1500);
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.surface.page }}>
       <Header active="settings" />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 18 }}>
-        <Heading level={1}>Settings</Heading>
+        <Heading level={1}>Profile &amp; settings</Heading>
+
+        <Card style={{ gap: 12 }}>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+            <Heading level={3}>Provider type</Heading>
+            {profile?.providerProfile ? (
+              <Pill label={`★ ${profile.providerProfile.ratingAvg} · ${profile.providerProfile.status}`} bg={t.colors.surface.lavender} color={t.colors.accent.plum} />
+            ) : null}
+          </View>
+          <View style={{ flexDirection: "row", gap: 10 }}>
+            {(["spot", "agent"] as const).map((tp) => (
+              <Pressable key={tp} onPress={() => setType(tp)} style={{ flex: 1 }}>
+                <View style={{ borderWidth: 2, borderColor: type === tp ? t.colors.brand.cta : t.colors.surface.muted, borderRadius: t.radii.tile, padding: 14, gap: 4 }}>
+                  <Ionicons name={tp === "spot" ? "storefront-outline" : "bicycle-outline"} size={22} color={t.colors.brand.primary} />
+                  <Body weight="800" color={t.colors.text.ink}>{tp === "spot" ? "Fixed spot" : "Flexible agent"}</Body>
+                  <Body size="caption">{tp === "spot" ? "A location that holds + hands over kits" : "A person who can also move kits"}</Body>
+                </View>
+              </Pressable>
+            ))}
+          </View>
+        </Card>
+
+        <Card style={{ gap: 6 }}>
+          <Heading level={3} style={{ marginBottom: 4 }}>What you do (earns fees)</Heading>
+          {ALL_CAPS.map((c, i) => (
+            <View key={c.key}>
+              {i > 0 ? <View style={{ height: 1, backgroundColor: t.colors.surface.muted }} /> : null}
+              <Pressable onPress={() => toggleCap(c.key)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12 }}>
+                <View style={{ flex: 1 }}>
+                  <Body size="bodyLg" color={t.colors.text.ink} weight="600">{c.label}</Body>
+                  <Body size="caption">{c.hint}</Body>
+                </View>
+                <Ionicons name={caps.includes(c.key) ? "checkbox" : "square-outline"} size={24} color={caps.includes(c.key) ? t.colors.brand.cta : t.colors.text.secondary} />
+              </Pressable>
+            </View>
+          ))}
+          <Button label={saved ? "Saved ✓" : "Save provider profile"} onPress={save} disabled={!agent} style={{ marginTop: 8 }} />
+        </Card>
+
         <View>
           <Heading level={3} style={{ marginBottom: 6 }}>Navigation</Heading>
           <Card>
@@ -35,17 +108,15 @@ export default function Settings() {
             <RadioRow icon="navigate" label="Waze" selected={mapsProvider === "waze"} onPress={() => setMapsProvider("waze")} />
           </Card>
         </View>
-        <View>
-          <Heading level={3} style={{ marginBottom: 6 }}>Help</Heading>
-          <Card>
-            <Pressable onPress={() => { setOnboardingComplete(false); router.replace("/onboarding"); }} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14 }}>
-              <Ionicons name="refresh-outline" size={22} color={t.colors.text.ink} />
-              <Body size="bodyLg" color={t.colors.text.ink} weight="600" style={{ flex: 1 }}>Replay onboarding</Body>
-              <Ionicons name="chevron-forward" size={18} color={t.colors.text.secondary} />
-            </Pressable>
-          </Card>
-        </View>
-        <Body size="caption" style={{ textAlign: "center" }}>Rebound Partner · v0.1.0</Body>
+
+        <Card>
+          <Pressable onPress={() => { setOnboardingComplete(false); router.replace("/onboarding"); }} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14 }}>
+            <Ionicons name="refresh-outline" size={22} color={t.colors.text.ink} />
+            <Body size="bodyLg" color={t.colors.text.ink} weight="600" style={{ flex: 1 }}>Replay onboarding</Body>
+            <Ionicons name="chevron-forward" size={18} color={t.colors.text.secondary} />
+          </Pressable>
+        </Card>
+        <Body size="caption" style={{ textAlign: "center" }}>Rebound Partner · v0.2.0</Body>
       </ScrollView>
     </View>
   );
