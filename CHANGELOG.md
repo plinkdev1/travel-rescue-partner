@@ -3,6 +3,14 @@
 All notable changes to **Rebound — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.3.0] — 2026-06-13
+
+Internationalization — 16 languages.
+
+### Added
+- Vendored `@rebound/i18n` (16 locales incl. Arabic RTL) + `useT()`; **language switcher** in
+  Profile & settings; queue/earnings/settings titles translate live. Locale persists per device.
+
 ## [0.2.0] — 2026-06-13
 
 Provider types (E10).

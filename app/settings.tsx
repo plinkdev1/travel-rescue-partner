@@ -8,6 +8,7 @@ import { useTheme } from "../lib/theme";
 import { Header } from "../components/Header";
 import { Body, Button, Card, Heading, Pill } from "../components/ui";
 import { useAppStore } from "../store/appStore";
+import { useT, locales } from "../lib/i18n";
 
 type Cap = "handover" | "intake" | "delivery" | "pickup" | "storage";
 const ALL_CAPS: { key: Cap; label: string; hint: string }[] = [
@@ -32,7 +33,8 @@ function RadioRow({ icon, label, selected, onPress }: { icon: React.ComponentPro
 export default function Settings() {
   const t = useTheme();
   const router = useRouter();
-  const { mapsProvider, setMapsProvider, setOnboardingComplete } = useAppStore();
+  const { mapsProvider, setMapsProvider, setOnboardingComplete, locale, setLocale } = useAppStore();
+  const { t: tr } = useT();
   const agent = useQuery(api.users.getDemoAgent, {});
   const profile = useQuery(api.partner.myProfile, agent ? { agentId: agent._id } : "skip");
   const update = useMutation(api.partner.updateProfile);
@@ -61,7 +63,7 @@ export default function Settings() {
     <View style={{ flex: 1, backgroundColor: t.colors.surface.page }}>
       <Header active="settings" />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 18 }}>
-        <Heading level={1}>Profile &amp; settings</Heading>
+        <Heading level={1}>{tr("profileSettings")}</Heading>
 
         <Card style={{ gap: 12 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -106,6 +108,25 @@ export default function Settings() {
             <RadioRow icon="map" label="Google Maps" selected={mapsProvider === "google"} onPress={() => setMapsProvider("google")} />
             <View style={{ height: 1, backgroundColor: t.colors.surface.muted }} />
             <RadioRow icon="navigate" label="Waze" selected={mapsProvider === "waze"} onPress={() => setMapsProvider("waze")} />
+          </Card>
+        </View>
+
+        <View>
+          <Heading level={3} style={{ marginBottom: 8 }}>
+            {tr("language")} <Body size="bodySm">· {locales.length}</Body>
+          </Heading>
+          <Card style={{ paddingVertical: 4 }}>
+            {locales.map((l, i) => (
+              <View key={l.code}>
+                {i > 0 ? <View style={{ height: 1, backgroundColor: t.colors.surface.muted }} /> : null}
+                <Pressable onPress={() => setLocale(l.code)} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 13 }}>
+                  <Body size="bodyLg" color={t.colors.text.ink} weight="600" style={{ flex: 1 }}>
+                    {l.name} <Body size="bodySm">· {l.english}</Body>
+                  </Body>
+                  <Ionicons name={locale === l.code ? "radio-button-on" : "radio-button-off"} size={22} color={locale === l.code ? t.colors.brand.cta : t.colors.text.secondary} />
+                </Pressable>
+              </View>
+            ))}
           </Card>
         </View>
 

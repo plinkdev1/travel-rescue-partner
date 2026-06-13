@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useQuery } from "convex/react";
 import { api } from "../lib/api";
 import { useTheme } from "../lib/theme";
+import { useT } from "../lib/i18n";
 import { Header } from "../components/Header";
 import { Body, Card, Heading, Pill } from "../components/ui";
 import { formatMoney, STATUS_LABEL } from "../lib/format";
@@ -17,6 +18,7 @@ function tone(status: string, t: ReturnType<typeof useTheme>) {
 
 export default function Queue() {
   const t = useTheme();
+  const { t: tr } = useT();
   const router = useRouter();
   const agent = useQuery(api.users.getDemoAgent, {});
   const jobs = useQuery(api.partner.queue, agent ? { agentId: agent._id } : {});
@@ -25,7 +27,7 @@ export default function Queue() {
     <View style={{ flex: 1, backgroundColor: t.colors.surface.page }}>
       <Header active="queue" />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
-        <Heading level={1} style={{ marginBottom: 4 }}>Your queue</Heading>
+        <Heading level={1} style={{ marginBottom: 4 }}>{tr("yourQueue")}</Heading>
         <Body style={{ marginBottom: 16 }}>Nearest jobs first. Tap to view and accept.</Body>
         {jobs === undefined ? (
           <Body>Loading…</Body>

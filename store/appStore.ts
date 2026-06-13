@@ -6,6 +6,8 @@ type AppState = {
   setOnboardingComplete: (v: boolean) => void;
   mapsProvider: "google" | "waze";
   setMapsProvider: (p: "google" | "waze") => void;
+  locale: string;
+  setLocale: (l: string) => void;
 };
 
 const memory = () => {
@@ -20,6 +22,8 @@ export const useAppStore = create<AppState>()(
       setOnboardingComplete: (v) => set({ onboardingComplete: v }),
       mapsProvider: "google",
       setMapsProvider: (p) => set({ mapsProvider: p }),
+      locale: "en",
+      setLocale: (l) => set({ locale: l }),
     }),
     {
       name: "rebound-partner",

@@ -4,12 +4,14 @@ import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
 import { api } from "../lib/api";
 import { useTheme } from "../lib/theme";
+import { useT } from "../lib/i18n";
 import { Header } from "../components/Header";
 import { Body, Card, Heading } from "../components/ui";
 import { formatMoney } from "../lib/format";
 
 export default function Earnings() {
   const t = useTheme();
+  const { t: tr } = useT();
   const agent = useQuery(api.users.getDemoAgent, {});
   const e = useQuery(api.partner.earnings, agent ? { agentId: agent._id } : "skip");
 
@@ -17,7 +19,7 @@ export default function Earnings() {
     <View style={{ flex: 1, backgroundColor: t.colors.surface.page }}>
       <Header active="earnings" />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-        <Heading level={1} style={{ marginBottom: 16 }}>Earnings</Heading>
+        <Heading level={1} style={{ marginBottom: 16 }}>{tr("earnings")}</Heading>
         {!e ? (
           <Body>Loading…</Body>
         ) : (
