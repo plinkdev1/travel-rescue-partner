@@ -3,6 +3,15 @@
 All notable changes to **Rebound — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.4.0] — 2026-06-14
+
+Notifications centre.
+
+### Added
+- A **Notifications** inbox (job assigned / leg available / payout, with type icons, unread state and
+  time-ago) plus a **header bell with an unread badge** — backed by `notifications.*` against the canonical
+  backend. Mark-one / mark-all read.
+
 ## [0.3.0] — 2026-06-13
 
 Internationalization — 16 languages.
