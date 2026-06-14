@@ -3,6 +3,13 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.6.2] — 2026-06-14
+
+Phase H — dependency security pass.
+
+### Changed
+- pnpm overrides (@xmldom/xmldom, tar, postcss, esbuild). 15→2 advisories (residual: uuid, Expo-tree major).
+
 ## [0.6.1] — 2026-06-14
 
 Phase H — B2B setup guide.

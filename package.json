@@ -1,6 +1,6 @@
 {
   "name": "@rebound/partner",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
@@ -35,5 +35,13 @@
     "@types/node": "^20.17.0",
     "@types/react": "~18.3.12",
     "typescript": "^5.6.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@xmldom/xmldom": ">=0.8.13",
+      "tar": ">=7.5.11",
+      "postcss": ">=8.5.10",
+      "esbuild": ">=0.28.1"
+    }
   }
 }
