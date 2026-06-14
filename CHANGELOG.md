@@ -3,6 +3,13 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.6.3] — 2026-06-14
+
+Phase H — dependency pass (zeroed).
+
+### Changed
+- Added uuid override (>=11.1.1) — Expo tree now **0 advisories** (verified via web-export Metro bundle).
+
 ## [0.6.2] — 2026-06-14
 
 Phase H — dependency security pass.
