@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../lib/api";
 import { useTheme } from "../../lib/theme";
+import { useMe } from "../../lib/session";
 import { Body, Button, Card, Heading, IconButton, Pill } from "../../components/ui";
 import MapView from "../../components/Map/MapView";
 import { formatMoney, STATUS_LABEL, NEXT_STATES } from "../../lib/format";
@@ -25,7 +26,7 @@ export default function Job() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const agent = useQuery(api.users.getDemoAgent, {});
+  const agent = useMe();
   const job = useQuery(api.partner.getJob, { reservationId: id });
   const chat = useQuery(api.chat.byReservation, { reservationId: id });
   const accept = useMutation(api.partner.acceptJob);

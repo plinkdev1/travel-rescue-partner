@@ -3,6 +3,17 @@
 All notable changes to **Rebound — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.5.0] — 2026-06-14
+
+Real session sign-in (Convex Auth groundfloor).
+
+### Added
+- A branded **sign-in gate** — one-tap **demo agent** (`auth.signInDemo` role=agent) or **provider email**
+  (`auth.signInStaff`, existing accounts only) issues a real session; `lib/session.ts` `useMe()` resolves
+  the agent via `auth.currentUser` (token persisted), falling back to the demo agent pre-sign-in. **Sign
+  out** from Settings invalidates the session server-side. Queue / job / earnings / settings now run as the
+  signed-in agent.
+
 ## [0.4.0] — 2026-06-14
 
 Notifications centre.

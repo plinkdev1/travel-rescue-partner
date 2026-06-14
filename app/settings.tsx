@@ -9,6 +9,7 @@ import { Header } from "../components/Header";
 import { Body, Button, Card, Heading, Pill } from "../components/ui";
 import { useAppStore } from "../store/appStore";
 import { useT, locales } from "../lib/i18n";
+import { useMe } from "../lib/session";
 
 type Cap = "handover" | "intake" | "delivery" | "pickup" | "storage";
 const ALL_CAPS: { key: Cap; label: string; hint: string }[] = [
@@ -34,10 +35,24 @@ export default function Settings() {
   const t = useTheme();
   const router = useRouter();
   const { mapsProvider, setMapsProvider, setOnboardingComplete, locale, setLocale } = useAppStore();
+  const sessionToken = useAppStore((s) => s.sessionToken);
+  const storeSignOut = useAppStore((s) => s.signOut);
   const { t: tr } = useT();
-  const agent = useQuery(api.users.getDemoAgent, {});
+  const agent = useMe();
   const profile = useQuery(api.partner.myProfile, agent ? { agentId: agent._id } : "skip");
   const update = useMutation(api.partner.updateProfile);
+  const serverSignOut = useMutation(api.auth.signOut);
+  const doSignOut = async () => {
+    if (sessionToken) {
+      try {
+        await serverSignOut({ token: sessionToken });
+      } catch {
+        /* clear locally regardless */
+      }
+    }
+    storeSignOut();
+    router.replace("/signin");
+  };
 
   const [type, setType] = useState<"spot" | "agent">("agent");
   const [caps, setCaps] = useState<Cap[]>([]);
@@ -136,8 +151,13 @@ export default function Settings() {
             <Body size="bodyLg" color={t.colors.text.ink} weight="600" style={{ flex: 1 }}>Replay onboarding</Body>
             <Ionicons name="chevron-forward" size={18} color={t.colors.text.secondary} />
           </Pressable>
+          <View style={{ height: 1, backgroundColor: t.colors.surface.muted }} />
+          <Pressable onPress={doSignOut} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14 }}>
+            <Ionicons name="log-out-outline" size={22} color={t.colors.brand.cta} />
+            <Body size="bodyLg" color={t.colors.brand.cta} weight="700" style={{ flex: 1 }}>{tr("signOut")}</Body>
+          </Pressable>
         </Card>
-        <Body size="caption" style={{ textAlign: "center" }}>Rebound Partner · v0.2.0</Body>
+        <Body size="caption" style={{ textAlign: "center" }}>Rebound Partner · v0.5.0</Body>
       </ScrollView>
     </View>
   );

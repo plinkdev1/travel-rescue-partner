@@ -8,6 +8,10 @@ type AppState = {
   setMapsProvider: (p: "google" | "waze") => void;
   locale: string;
   setLocale: (l: string) => void;
+  // Real auth session token (auth.currentUser resolves the agent from it).
+  sessionToken: string | null;
+  signIn: (token: string) => void;
+  signOut: () => void;
 };
 
 const memory = () => {
@@ -24,6 +28,9 @@ export const useAppStore = create<AppState>()(
       setMapsProvider: (p) => set({ mapsProvider: p }),
       locale: "en",
       setLocale: (l) => set({ locale: l }),
+      sessionToken: null,
+      signIn: (token) => set({ sessionToken: token }),
+      signOut: () => set({ sessionToken: null }),
     }),
     {
       name: "rebound-partner",

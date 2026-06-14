@@ -20,7 +20,7 @@ export default function Onboarding() {
   const setDone = useAppStore((s) => s.setOnboardingComplete);
   const finish = () => {
     setDone(true);
-    router.replace("/queue");
+    router.replace("/"); // index gate → sign-in if no session, else queue
   };
 
   if (slides === undefined) {

@@ -6,6 +6,7 @@ import { useQuery } from "convex/react";
 import { api } from "../lib/api";
 import { useTheme } from "../lib/theme";
 import { useT } from "../lib/i18n";
+import { useMe } from "../lib/session";
 import { Header } from "../components/Header";
 import { Body, Card, Heading, Pill } from "../components/ui";
 import { formatMoney, STATUS_LABEL } from "../lib/format";
@@ -20,7 +21,7 @@ export default function Queue() {
   const t = useTheme();
   const { t: tr } = useT();
   const router = useRouter();
-  const agent = useQuery(api.users.getDemoAgent, {});
+  const agent = useMe();
   const jobs = useQuery(api.partner.queue, agent ? { agentId: agent._id } : {});
 
   return (
