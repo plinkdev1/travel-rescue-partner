@@ -55,6 +55,10 @@ Leaflet/OpenStreetMap (web map) · Zustand · TypeScript. Design tokens are vend
 
 ## Getting started
 
+> **Standing up your supply side (B2B)?** See [`docs/SETUP.md`](docs/SETUP.md) — point at your backend,
+> provision agents/spots/hosts (RBAC + capabilities), run the QR handover/return + host walk-in flow, deploy.
+> Rollout cadence: the **30/60/90 Launch Playbook** in the `travel-rescue-ecosystem` bundle.
+
 ```bash
 # 1) Start the canonical backend (from the travel-rescue-customer repo):
 #    CONVEX_AGENT_MODE=anonymous pnpm --filter @rebound/backend dev   # http://127.0.0.1:3210

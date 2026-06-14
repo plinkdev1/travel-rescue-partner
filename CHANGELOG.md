@@ -3,6 +3,15 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.6.1] — 2026-06-14
+
+Phase H — B2B setup guide.
+
+### Added
+- **`docs/SETUP.md`** — supply-side standup guide (point at backend → provision agents/spots/hosts with RBAC
+  + capabilities → QR handover/return + host walk-in → deploy) + **`.env.example`** (`EXPO_PUBLIC_CONVEX_URL`).
+  Linked from the README.
+
 ## [0.6.0] — 2026-06-14
 
 Host walk-in rental (Phase F) + de-brand to Travel Rescue.

@@ -85,7 +85,7 @@ export default function SignIn() {
         <TextInput
           value={email}
           onChangeText={setEmail}
-          placeholder="demo.agent@rebound.app"
+          placeholder="demo.agent@travelrescue.app"
           autoCapitalize="none"
           keyboardType="email-address"
           placeholderTextColor={t.colors.text.secondary}
@@ -95,7 +95,7 @@ export default function SignIn() {
         <Button label="Continue with email" icon="mail-outline" variant="secondary" onPress={goEmail} disabled={busy} />
 
         <Body size="caption" style={{ marginTop: 4 }}>
-          Demo agent: demo.agent@rebound.app. Live auth (Convex Auth) activates once OAuth keys are set in Admin.
+          Demo agent: demo.agent@travelrescue.app. Live auth (Convex Auth) activates once OAuth keys are set in Admin.
         </Body>
       </ScrollView>
     </View>
