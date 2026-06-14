@@ -36,6 +36,16 @@ export default function SignIn() {
       setBusy(false);
     }
   };
+  const goHost = async () => {
+    setBusy(true);
+    try {
+      const out = await signInDemo({ role: "host" });
+      signIn(out.token);
+      router.replace("/walkin");
+    } finally {
+      setBusy(false);
+    }
+  };
   const goEmail = async () => {
     if (!email.includes("@")) return;
     setBusy(true);
@@ -64,6 +74,7 @@ export default function SignIn() {
         <Body size="bodyLg">Accept nearby jobs, hand over kits and track your earnings.</Body>
 
         <Button label="Continue as demo agent" icon="flash" onPress={goDemo} disabled={busy} style={{ marginTop: 8 }} />
+        <Button label="Continue as a renting-spot host" icon="home" variant="secondary" onPress={goHost} disabled={busy} />
 
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginVertical: 4 }}>
           <View style={{ flex: 1, height: 1, backgroundColor: t.colors.surface.muted }} />

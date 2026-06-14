@@ -1,6 +1,6 @@
 <div align="center">
 
-# Rebound — Partner (Agent / Spot) App
+# Travel Rescue — Partner (Agent / Spot) App
 
 ### The on-the-ground app for the people who get rescue kits to travellers.
 
@@ -19,9 +19,9 @@ Google Maps **or** Waze, broadcast live location, chat with the traveller, and t
 > Every job action (accept, advance status, broadcast, chat) is RBAC-guarded server-side and
 > routes reservation status changes through the shared **state machine**.
 
-## What is Rebound?
+## What is Travel Rescue?
 
-The **inverse of Bounce** — on-demand rental of pre-packed emergency "rescue kit" bags. This is
+The **inverse of luggage-storage platforms** — on-demand rental of pre-packed emergency "rescue kit" bags. This is
 the agent/spot app of the ecosystem; full product context lives in the canonical repo.
 
 ## Screenshots
@@ -79,4 +79,4 @@ behind every action are already real.
 
 ## License
 
-Proprietary — © 2026. No third-party trademarks or Bounce IP are used.
+Proprietary — © 2026. No third-party trademarks or luggage-storage platforms IP are used.

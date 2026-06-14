@@ -59,12 +59,12 @@ function resolveTheme(theme: any): ResolvedTheme {
 }
 
 const defaultTheme = resolveTheme(null);
-const ThemeContext = createContext<{ theme: ResolvedTheme; brandName: string }>({ theme: defaultTheme, brandName: "Rebound" });
+const ThemeContext = createContext<{ theme: ResolvedTheme; brandName: string }>({ theme: defaultTheme, brandName: "Travel Rescue" });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const data = useQuery(api.tenants.getTheme, {});
   const theme = useMemo(() => (data?.theme ? resolveTheme(data.theme) : defaultTheme), [data]);
-  const value = useMemo(() => ({ theme, brandName: data?.brandName ?? "Rebound" }), [theme, data]);
+  const value = useMemo(() => ({ theme, brandName: data?.brandName ?? "Travel Rescue" }), [theme, data]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

@@ -157,7 +157,7 @@ export default function Settings() {
             <Body size="bodyLg" color={t.colors.brand.cta} weight="700" style={{ flex: 1 }}>{tr("signOut")}</Body>
           </Pressable>
         </Card>
-        <Body size="caption" style={{ textAlign: "center" }}>Rebound Partner · v0.5.0</Body>
+        <Body size="caption" style={{ textAlign: "center" }}>Travel Rescue Partner · v0.5.0</Body>
       </ScrollView>
     </View>
   );

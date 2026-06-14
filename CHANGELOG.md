@@ -1,7 +1,20 @@
 # Changelog
 
-All notable changes to **Rebound — Partner**. Format follows
+All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
+
+## [0.6.0] — 2026-06-14
+
+Host walk-in rental (Phase F) + de-brand to Travel Rescue.
+
+### Added
+- **"Rent to a walk-in"** screen for the renting-spot **host** persona — pick a kit + days + (optional)
+  traveller name/phone, then **generate a pickup code** for a traveller who lost everything (phone
+  included). Backed by `host.myHostInfo` / `host.createWalkInReservation`; host collects payment, platform
+  settles the cut. Sign-in gains **"Continue as a renting-spot host"**.
+
+### Changed
+- De-branded to **Travel Rescue** across app strings, 16-locale catalogue, theme and `app.json`.
 
 ## [0.5.0] — 2026-06-14
 
