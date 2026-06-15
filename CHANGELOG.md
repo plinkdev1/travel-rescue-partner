@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.9.0] — 2026-06-15
+
+Licensing & ownership: proprietary **LICENSE** (vendor-retained IP + perpetual client license), **docs/OWNERSHIP.md** handover statement, and a README “Ownership & license” section. Placeholders ([Developer]/[Client]) to fill at handover.
+
 ## [0.8.1] — 2026-06-15
 
 R11: README screenshot gallery — uniform fixed-width images + filled the empty grid cell (notifications).
