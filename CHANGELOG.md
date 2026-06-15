@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.8.0] — 2026-06-15
+
+Revision v2 — Phase R11: walkthrough video (`docs/videos/partner-walkthrough.webm`) + README section.
+
 ## [0.7.0] — 2026-06-15
 
 Revision v2 — Phase R9: node-operator station (node-role-aware sealed custody).

@@ -84,3 +84,14 @@ behind every action are already real.
 ## License
 
 Proprietary — © 2026. No third-party trademarks or luggage-storage platforms IP are used.
+
+## 🎥 Walkthrough
+
+A screen recording of the main flows is committed at
+[`docs/videos/partner-walkthrough.webm`](docs/videos/partner-walkthrough.webm) (396K). GitHub shows a **View raw**
+download for `.webm` files — click through to download and play. _(Optional: host it on YouTube/Loom and paste the
+link in the table below for an inline player.)_
+
+| Demo | What it shows | Hosted |
+|---|---|---|
+| **Partner (node operator) app** | Queue → **node-operator station** (sealed dispense / receive with seal scan; the never-open rule for sealed-only nodes) → earnings | _(add link)_ |
