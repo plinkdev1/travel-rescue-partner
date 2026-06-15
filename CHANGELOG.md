@@ -3,6 +3,20 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.7.0] — 2026-06-15
+
+Revision v2 — Phase R9: node-operator station (node-role-aware sealed custody).
+
+### Added
+- **`app/station.tsx`** — a node-aware operator console. Resolves the agent's home node via
+  `fulfilment.nodeContext` and shows its trust tier + roles. A `sealed_only` node displays the **never-open**
+  rule and only sealed-safe work (hand over / receive, each behind a **seal scan**); a `trusted` hub also gets
+  assemble→seal→stage, open-at-QC and QC pass/fail. Work lists come from `fulfilment.nodeWork` (role-gated
+  server-side — the UI only ever shows what the node is permitted to do).
+- **`components/SealScan.tsx`** — tamper-evident seal capture used at dispense + return-receipt (the backend
+  re-checks the number against the kit's recorded seal and blocks the hop on a mismatch).
+- "Station" tab in the header nav; v2 sealed-custody status labels. Typecheck + web export clean.
+
 ## [0.6.3] — 2026-06-14
 
 Phase H — dependency pass (zeroed).

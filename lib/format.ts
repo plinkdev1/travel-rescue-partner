@@ -15,6 +15,12 @@ export const STATUS_LABEL: Record<string, string> = {
   completed: "Completed",
   cancelled: "Cancelled",
   disputed: "Disputed",
+  // v2 sealed-custody states
+  assigned_kit: "Assembling",
+  staged: "Staged",
+  dispensed: "Dispensed",
+  returned_sealed: "Sealed return",
+  qc: "In QC",
 };
 
 /** Allowed next states (mirrors backend lib/reservationStateMachine for the agent UI). */
