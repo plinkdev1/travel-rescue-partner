@@ -10,11 +10,17 @@ import { Header } from "../components/Header";
 import { Body, Card, Heading } from "../components/ui";
 import { formatMoney } from "../lib/format";
 
+const ROLE_LABEL: Record<string, string> = {
+  handler: "Handover", returner: "Return intake", delivery: "Delivery leg",
+  pickup: "Pickup leg", storage: "Storage (per day)", servicer: "Service job",
+};
+
 export default function Earnings() {
   const t = useTheme();
   const { t: tr } = useT();
   const agent = useMe();
   const e = useQuery(api.partner.earnings, agent ? { agentId: agent._id } : "skip");
+  const rates = useQuery(api.payouts.ratePreview, agent ? { providerUserId: agent._id, sampleRentalMinor: 5000 } : "skip");
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.surface.page }}>
@@ -59,6 +65,25 @@ export default function Earnings() {
                 ))
               )}
             </Card>
+            {rates && rates.rates.length > 0 ? (
+              <Card style={{ gap: 8 }}>
+                <Heading level={3}>What you earn</Heading>
+                <Body size="bodySm" color={t.colors.text.secondary}>
+                  Your per-capability rates (example on a {formatMoney(rates.sampleRentalMinor, rates.currency)} rental).
+                </Body>
+                {rates.rates.map((r: any) => (
+                  <View key={r.role} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                    <View style={{ flex: 1 }}>
+                      <Body color={t.colors.text.ink} weight="600">{ROLE_LABEL[r.role] ?? r.role}</Body>
+                      <Body size="caption" color={t.colors.text.secondary}>
+                        {r.basis} · {r.rule.kind === "bps" ? `${(r.rule.value / 100).toFixed(1)}%` : formatMoney(r.rule.value, rates.currency)}
+                      </Body>
+                    </View>
+                    <Body color={t.colors.text.ink} weight="800">{formatMoney(r.exampleMinor, rates.currency)}</Body>
+                  </View>
+                ))}
+              </Card>
+            ) : null}
           </View>
         )}
       </ScrollView>
