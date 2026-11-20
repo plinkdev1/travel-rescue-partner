@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.9.4] — 2026-11-20
+
+Header — fits every phone width for any brand name (brand and role on one line → stacked → role only → mark only) with 44pt labelled tabs; the last tabs were off-screen at 390pt. The notification badge (and, in the partner app, the inbox) now follow the signed-in user instead of the seeded demo account. Verified in a browser at 390, 360 and 320pt. See the canonical repo's `docs/AUDIT-2026-11.md` for the full review of this app.
+
 ## [0.9.3] — 2026-11-20
 
 Security — pnpm overrides tightened to patched, same-major releases of vulnerable build-tool dependencies (`tar`, `shell-quote`, `undici`, `node-forge`, `js-yaml`, `@xmldom/xmldom`, `brace-expansion`, `fast-uri`, `compression`, `postcss`, `nanoid`, `browserslist`, `source-map-js`). `pnpm audit`: ~100 advisories (2 critical, ~60 high) → **0 critical, 3–4 high**; what remains (`image-size`, `decode-uri-component`, `glob`, `minimatch`) needs major-version bumps that arrive with the planned Expo SDK upgrade. Typecheck, web export and a browser smoke test verified.

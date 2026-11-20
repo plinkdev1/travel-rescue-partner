@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../lib/api";
+import { useMe } from "../lib/session";
 import { useTheme } from "../lib/theme";
 import { Body, Card, Heading, IconButton } from "../components/ui";
 
@@ -30,7 +31,8 @@ export default function Notifications() {
   const t = useTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const agent = useQuery(api.users.getDemoAgent, {});
+  // The inbox belongs to whoever is signed in — not the seeded demo account.
+  const agent = useMe();
   const inbox = useQuery(api.notifications.listForUser, agent ? { userId: agent._id } : "skip");
   const markAllRead = useMutation(api.notifications.markAllRead);
   const markRead = useMutation(api.notifications.markRead);
