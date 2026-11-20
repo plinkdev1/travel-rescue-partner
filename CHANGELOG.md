@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Partner**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.9.3] — 2026-11-20
+
+Security — pnpm overrides tightened to patched, same-major releases of vulnerable build-tool dependencies (`tar`, `shell-quote`, `undici`, `node-forge`, `js-yaml`, `@xmldom/xmldom`, `brace-expansion`, `fast-uri`, `compression`, `postcss`, `nanoid`, `browserslist`, `source-map-js`). `pnpm audit`: ~100 advisories (2 critical, ~60 high) → **0 critical, 3–4 high**; what remains (`image-size`, `decode-uri-component`, `glob`, `minimatch`) needs major-version bumps that arrive with the planned Expo SDK upgrade. Typecheck, web export and a browser smoke test verified.
+
 ## [0.9.0] — 2026-06-15
 
 Licensing & ownership: proprietary **LICENSE** (vendor-retained IP + perpetual client license), **docs/OWNERSHIP.md** handover statement, and a README “Ownership & license” section. Placeholders ([Developer]/[Client]) to fill at handover.
