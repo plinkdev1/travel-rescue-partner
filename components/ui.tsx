@@ -24,16 +24,23 @@ export function Button({ label, onPress, variant = "primary", icon, disabled, lo
   const fg = primary || danger ? "#FFFFFF" : t.colors.brand.cta;
   const bg = disabled ? t.colors.surface.muted : danger ? "#9A2C2C" : primary ? t.colors.brand.cta : t.colors.surface.page;
   return (
-    <Pressable onPress={disabled || loading ? undefined : onPress} style={({ pressed }) => [{ height: 54, paddingHorizontal: 22, borderRadius: t.buttonRadius, backgroundColor: bg, borderWidth: variant === "secondary" ? 1.5 : 0, borderColor: t.colors.brand.cta, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8, opacity: pressed ? 0.92 : 1 }, style]}>
-      {loading ? <ActivityIndicator color={fg} /> : <>{icon ? <Ionicons name={icon} size={20} color={disabled ? t.colors.text.secondary : fg} /> : null}<Text style={{ color: disabled ? t.colors.text.secondary : fg, fontSize: 16, fontWeight: "700" }}>{label}</Text></>}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      disabled={disabled === true || loading === true}
+      aria-busy={loading === true}
+      onPress={onPress}
+      style={({ pressed }) => [{ height: 54, paddingHorizontal: 22, borderRadius: t.buttonRadius, backgroundColor: bg, borderWidth: variant === "secondary" ? 1.5 : 0, borderColor: disabled ? t.colors.surface.muted : t.colors.brand.cta, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8, opacity: pressed ? 0.92 : 1 }, style]}
+    >
+      {loading ? <ActivityIndicator color={disabled ? t.colors.text.secondary : fg} /> : <>{icon ? <Ionicons name={icon} size={20} color={disabled ? t.colors.text.secondary : fg} /> : null}<Text style={{ color: disabled ? t.colors.text.secondary : fg, fontSize: 16, fontWeight: "700", fontFamily: t.typography.fontFamily.body }}>{label}</Text></>}
     </Pressable>
   );
 }
 
-export function IconButton({ icon, onPress, size = 44, bg, color, border }: { icon: IconName; onPress?: () => void; size?: number; bg?: string; color?: string; border?: string }) {
+export function IconButton({ icon, onPress, size = 44, bg, color, border, label }: { icon: IconName; onPress?: () => void; size?: number; bg?: string; color?: string; border?: string; label?: string }) {
   const t = useTheme();
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => ({ width: size, height: size, borderRadius: 999, alignItems: "center", justifyContent: "center", backgroundColor: bg ?? t.colors.surface.page, borderWidth: border ? 1 : 0, borderColor: border ?? "transparent", opacity: pressed ? 0.85 : 1 })}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => ({ width: size, height: size, borderRadius: 999, alignItems: "center", justifyContent: "center", backgroundColor: bg ?? t.colors.surface.page, borderWidth: border ? 1 : 0, borderColor: border ?? "transparent", opacity: pressed ? 0.85 : 1 })}>
       <Ionicons name={icon} size={size * 0.45} color={color ?? t.colors.text.ink} />
     </Pressable>
   );

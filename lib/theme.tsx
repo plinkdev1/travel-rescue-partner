@@ -47,15 +47,18 @@ export type ResolvedTheme = {
   buttonRadius: number;
 };
 
-function resolveTheme(theme: any): ResolvedTheme {
-  const colors = JSON.parse(JSON.stringify(baseColors));
-  for (const [key, value] of Object.entries((theme?.tokens ?? {}) as Record<string, string>)) {
+/** The tenant's overrides, as `tenants.getTheme` returns them. */
+type TenantTheme = { tokens?: Record<string, string>; buttonStyle?: "pill" | "rounded" | "square" } | null;
+
+function resolveTheme(theme: TenantTheme): ResolvedTheme {
+  const colors: Record<string, Record<string, string>> = JSON.parse(JSON.stringify(baseColors));
+  for (const [key, value] of Object.entries(theme?.tokens ?? {})) {
     const [group, token] = key.split("/");
     if (colors[group] && token in colors[group]) colors[group][token] = value;
   }
   const buttonStyle = theme?.buttonStyle ?? "pill";
   const buttonRadius = buttonStyle === "pill" ? radii.pill : buttonStyle === "rounded" ? radii.tile : 6;
-  return { colors, typography, spacing, radii, elevation, buttonStyle, buttonRadius };
+  return { colors: colors as typeof baseColors, typography, spacing, radii, elevation, buttonStyle, buttonRadius };
 }
 
 const defaultTheme = resolveTheme(null);

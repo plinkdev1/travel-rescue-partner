@@ -66,11 +66,38 @@ Leaflet/OpenStreetMap (web map) · Zustand · TypeScript. Design tokens are vend
 
 # 2) Run the agent app (this repo):
 pnpm install
-EXPO_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 npx expo start --web
+EXPO_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 npx expo start --web --port 8082   # e-mailed links point at this port locally
 ```
 
-Sign-in is demo-mode (resolves the seeded `agent` user) until Convex Auth lands; the RBAC checks
-behind every action are already real.
+**Signing in.** People sign in with an e-mail address and a password, or with a link e-mailed to
+them (Google and Apple appear when the backend has credentials for them). An account has work in
+this app only after the operator has invited its address as agent, spot owner or host — from **Admin → Users &
+access**, or from the command line — and the person has accepted; until then the app says so and
+shows any invitation that is waiting. On a backend with the demo switched on
+(`pnpm --filter @rebound/backend dev:env`), the sign-in screen also offers a shared demo account
+as an agent, a host or hub staff. The app never tells the backend who is using it: the backend works that out from
+the session on every call.
+
+## Shared with the other provider apps
+
+The partner, driver and servicer apps are three apps with one sign-in layer. These files are the
+same in all three, copied — not edited per app:
+
+| What | Files |
+|---|---|
+| Sign-in and the session | `lib/auth.tsx`, `lib/nav.ts`, `lib/errors.ts`, `app/signin.tsx`, `app/auth/*` |
+| The gate in front of every work screen | `components/Gate.tsx`, `app/(work)/_layout.tsx`, `components/RouteError.tsx` |
+| Account | `app/(work)/account.tsx`, `security.tsx`, `settings.tsx`, `notifications.tsx`, `components/Invitations.tsx` |
+| Frame and pieces | `components/Header.tsx`, `ui.tsx`, `forms.tsx`, `AuthShell.tsx`, `PageHeader.tsx`, `lib/theme.tsx`, `store/appStore.ts` |
+| Translations | `lib/locale/*` (original: `travel-rescue-customer/packages/i18n`) |
+| The backend's typed API | `lib/convexApi.ts` (generated: `pnpm api --sync` in `travel-rescue-customer`) |
+
+Everything that differs between the apps is in **`lib/app.ts`**: which app this is, the permission
+its work needs, its header tabs and colour, its demo accounts.
+
+To change a shared file, change it in `travel-rescue-partner` and run `pnpm shared` in
+`travel-rescue-customer`; `pnpm shared --check` fails when a copy has drifted. A change made
+directly in another app's copy is overwritten by the next sync.
 
 ## Scripts
 

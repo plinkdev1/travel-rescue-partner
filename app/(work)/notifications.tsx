@@ -2,18 +2,20 @@ import React from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMutation, useQuery } from "convex/react";
-import { api } from "../lib/api";
-import { useMe } from "../lib/session";
-import { useTheme } from "../lib/theme";
-import { Body, Card, Heading, IconButton } from "../components/ui";
+import { api } from "../../lib/api";
+import { notificationTarget } from "../../lib/app";
+import { useTheme } from "../../lib/theme";
+import { LoadingBlock } from "../../components/Gate";
+import { PageHeader } from "../../components/PageHeader";
+import { Body, Card, Heading } from "../../components/ui";
 
 const ICONS: Record<string, React.ComponentProps<typeof Ionicons>["name"]> = {
   job_assigned: "briefcase",
   leg_available: "bicycle",
   service_requested: "construct",
   payout_paid: "wallet",
+  tip_received: "heart",
   kit_dispatched: "cube",
 };
 
@@ -30,29 +32,25 @@ function timeAgo(ts: number): string {
 export default function Notifications() {
   const t = useTheme();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  // The inbox belongs to whoever is signed in — not the seeded demo account.
-  const agent = useMe();
-  const inbox = useQuery(api.notifications.listForUser, agent ? { userId: agent._id } : "skip");
+  // The signed-in person's own inbox: the backend lists it for the session.
+  const inbox = useQuery(api.notifications.list, {});
   const markAllRead = useMutation(api.notifications.markAllRead);
   const markRead = useMutation(api.notifications.markRead);
 
   return (
     <View style={{ flex: 1, backgroundColor: t.colors.surface.page }}>
-      <View style={{ paddingTop: insets.top + 10, paddingHorizontal: 16, paddingBottom: 8, flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <IconButton icon="arrow-back" onPress={() => router.back()} border={t.colors.surface.muted} />
-        <Heading level={2}>Notifications</Heading>
-      </View>
+      <PageHeader title="Notifications" fallback="/queue" />
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 12 }} showsVerticalScrollIndicator={false}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <Heading level={3}>Inbox</Heading>
-          {agent && (inbox?.unread ?? 0) > 0 ? (
-            <Pressable onPress={() => markAllRead({ userId: agent._id })}>
+          {(inbox?.unread ?? 0) > 0 ? (
+            <Pressable onPress={() => void markAllRead({})} accessibilityRole="button">
               <Body weight="700" color={t.colors.brand.cta}>Mark all read</Body>
             </Pressable>
           ) : null}
         </View>
 
+        {inbox === undefined ? <LoadingBlock /> : null}
         {inbox && inbox.items.length === 0 ? (
           <Card style={{ alignItems: "center", gap: 8, paddingVertical: 28 }}>
             <Ionicons name="notifications-off-outline" size={40} color={t.colors.text.secondary} />
@@ -60,8 +58,17 @@ export default function Notifications() {
           </Card>
         ) : null}
 
-        {(inbox?.items ?? []).map((n: any) => (
-          <Pressable key={n._id} onPress={() => !n.read && markRead({ notificationId: n._id })}>
+        {(inbox?.items ?? []).map((n) => (
+          <Pressable
+            key={n._id}
+            accessibilityRole="button"
+            onPress={() => {
+              if (!n.read) void markRead({ notificationId: n._id });
+              // A notification about a piece of work opens it.
+              const target = notificationTarget(n.data as Record<string, unknown>);
+              if (target !== null) router.push(target);
+            }}
+          >
             <Card style={{ flexDirection: "row", gap: 12, alignItems: "flex-start", backgroundColor: n.read ? t.colors.surface.page : t.colors.surface.lavender }}>
               <View style={{ width: 40, height: 40, borderRadius: 999, backgroundColor: t.colors.surface.muted, alignItems: "center", justifyContent: "center" }}>
                 <Ionicons name={ICONS[n.type] ?? "notifications"} size={20} color={t.colors.accent.plum} />

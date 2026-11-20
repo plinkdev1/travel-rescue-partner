@@ -1,5 +1,11 @@
+/**
+ * Preferences kept on this device: onboarding seen, navigation app, language,
+ * and where to go after signing in. The session itself is NOT here — it belongs
+ * to the sign-in provider (lib/auth.tsx).
+ */
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { APP } from "../lib/app";
 
 type AppState = {
   onboardingComplete: boolean;
@@ -8,10 +14,9 @@ type AppState = {
   setMapsProvider: (p: "google" | "waze") => void;
   locale: string;
   setLocale: (l: string) => void;
-  // Real auth session token (auth.currentUser resolves the agent from it).
-  sessionToken: string | null;
-  signIn: (token: string) => void;
-  signOut: () => void;
+  /** An in-app path to open once signed in (lib/nav.ts). */
+  returnTo: string | null;
+  setReturnTo: (path: string | null) => void;
 };
 
 const memory = () => {
@@ -28,12 +33,18 @@ export const useAppStore = create<AppState>()(
       setMapsProvider: (p) => set({ mapsProvider: p }),
       locale: "en",
       setLocale: (l) => set({ locale: l }),
-      sessionToken: null,
-      signIn: (token) => set({ sessionToken: token }),
-      signOut: () => set({ sessionToken: null }),
+      returnTo: null,
+      setReturnTo: (path) => set({ returnTo: path }),
     }),
     {
-      name: "rebound-partner",
+      name: `rebound-${APP.key}`,
+      version: 2,
+      // Version 1 kept a session token here. It is dropped: sessions now live with
+      // the sign-in provider, and the old token opens nothing.
+      migrate: (persisted) => {
+        const { sessionToken: _dropped, ...rest } = (persisted ?? {}) as Record<string, unknown>;
+        return rest as AppState;
+      },
       storage: createJSONStorage(() => (typeof window !== "undefined" && window.localStorage ? window.localStorage : (memory() as Storage))),
     },
   ),

@@ -15,7 +15,7 @@ export const STATUS_LABEL: Record<string, string> = {
   completed: "Completed",
   cancelled: "Cancelled",
   disputed: "Disputed",
-  // v2 sealed-custody states
+  // sealed-custody states
   assigned_kit: "Assembling",
   staged: "Staged",
   dispensed: "Dispensed",
@@ -23,8 +23,15 @@ export const STATUS_LABEL: Record<string, string> = {
   qc: "In QC",
 };
 
-/** Allowed next states (mirrors backend lib/reservationStateMachine for the agent UI). */
-export const NEXT_STATES: Record<string, string[]> = {
+/** The steps this app can ask the backend to take a booking through. */
+export type JobStep = "dispatched" | "picked_up" | "active" | "return_initiated" | "returned" | "completed";
+
+/**
+ * What the job screen offers next. The backend's state machine is the authority
+ * (`lib/reservationStateMachine` there) — this only decides which buttons to
+ * draw, and the backend refuses anything else.
+ */
+const NEXT: Record<string, JobStep[]> = {
   confirmed: ["dispatched", "active"],
   dispatched: ["picked_up", "active"],
   picked_up: ["active"],
@@ -32,3 +39,11 @@ export const NEXT_STATES: Record<string, string[]> = {
   return_initiated: ["returned"],
   returned: ["completed"],
 };
+
+/**
+ * Closing a booking pays everyone on it and frees the deposit, so `completed` is
+ * a back-office step: someone who is paid by the booking never sees that button.
+ */
+export function nextSteps(status: string, backOffice: boolean): JobStep[] {
+  return (NEXT[status] ?? []).filter((step) => backOffice || step !== "completed");
+}
