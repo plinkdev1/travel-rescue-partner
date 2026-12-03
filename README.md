@@ -6,8 +6,7 @@
 
 **Hand kits over against a reservation code and seal number, take returns back, rent to walk-ins and keep stock honest.**
 
-![version](https://img.shields.io/badge/version-0.10.0--dev.2-FF5A1F)
-![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-FF5A1F)
 ![role](https://img.shields.io/badge/role-Satellite%20%C2%B7%20Expo-6B6862)
 ![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 
