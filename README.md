@@ -1,138 +1,127 @@
 <div align="center">
 
-# Travel Rescue — Partner (Agent / Spot) App
+<img src="./docs/brand/readme-banner.jpg" alt="Travel Rescue — The rescue-point station" width="100%" />
 
-### The on-the-ground app for the people who get rescue kits to travellers.
+# Travel Rescue · Partner app
 
-Spot staff and delivery agents accept jobs, hand over and return kits via QR, navigate with
-Google Maps **or** Waze, broadcast live location, chat with the traveller, and track earnings.
+**Hand kits over against a reservation code and seal number, take returns back, rent to walk-ins and keep stock honest.**
 
-![Status](https://img.shields.io/badge/status-Phase%205%20%E2%80%94%20live%20demo-5B52F0)
-![Platform](https://img.shields.io/badge/platform-Expo%20%2B%20React%20Native-000020)
-![Backend](https://img.shields.io/badge/backend-Convex%20(shared)-4F46E5)
-![RBAC](https://img.shields.io/badge/RBAC-server--enforced-1E8A5F)
+![version](https://img.shields.io/badge/version-0.10.0--dev.1-FF5A1F)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![role](https://img.shields.io/badge/role-Satellite%20%C2%B7%20Expo-6B6862)
+![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 
 </div>
 
-> **Satellite app.** A client of the **Convex backend owned by
-> [`travel-rescue-customer`](https://github.com/plinkdev1/travel-rescue-customer)** (canonical).
-> Every job action (accept, advance status, broadcast, chat) is RBAC-guarded server-side and
-> routes reservation status changes through the shared **state machine**.
+> [!NOTE]
+> **This is a proof of concept**, built end to end by one developer to show product and
+> engineering range: 8 apps on one real-time backend, white-label from day one, in
+> two brand editions. It is not a launched company. Cities, prices, reviews and brands on
+> screen are samples; payments are simulated.
 
-## What is Travel Rescue?
+## The idea in one minute
 
-The **inverse of luggage-storage platforms** — on-demand rental of pre-packed emergency "rescue kit" bags. This is
-the agent/spot app of the ecosystem; full product context lives in the canonical repo.
+**The problem.** Millions of bags go astray every year, and the traveller standing at an
+empty carousel has the same problem every time: nothing to wear tonight, nothing to brush
+their teeth with, and a day of shopping ahead of them. The cause varies — the airline lost
+it, it was stolen while they looked the other way, it went over the side of a boat — the
+moment doesn't.
 
-## Screenshots
+**The answer.** A sealed, ready-packed rescue kit — clothes in their size, new toiletries,
+a charger, a bag — waiting at a café, hotel or locker nearby, or delivered, in about twenty
+minutes. When the luggage turns up, they reseal the kit and drop it at any point and the
+deposit comes back. Or they keep it and pay its full value. Nobody has to decide at the
+worst moment of their trip.
 
-> Captured from the **Expo web export against the live seeded backend** (real Lisbon job, map + chat).
+**Why it can work.** Brands pay for a place in the kits, tier by tier — a captive,
+high-intent customer opening their product at exactly the moment they need it. And the hard
+part, a network of lockers and partner shops in every city, already exists: a luggage-storage
+network could carry the kits on shelves it already has, for the same travellers.
 
-| Onboarding | Queue | Job |
+## What this repository is
+
+The app at every rescue point: a café, a hotel desk, a locker host, a host's apartment. Staff
+sign in with the account they were invited to, and the station does the rest:
+
+- **Hand a kit over** against the traveller's reservation code; the seal number is typed and
+  checked against the record before the kit leaves the shelf.
+- **Take a kit back** from any traveller, from any city, and check its seal in.
+- **Rent to a walk-in** — someone who lost everything, phone included — with no app on their side.
+- **Keep stock honest:** what is on the shelf, what is reserved, what is on its way.
+- **Pick the nearest hand-over point** when a courier needs one, and chat with couriers and
+  travellers about a live reservation.
+
+This repo is also the **original of the provider apps' shared layer** — sign-in, the session
+gate, account, security, settings, inbox, header and form pieces. The driver and servicer apps
+receive a copy (`pnpm shared` in the canonical repo); what differs per app is in
+[`lib/app.ts`](./lib/app.ts).
+
+## Screens
+
+| Queue | A live reservation | Walk-in rental |
 |:---:|:---:|:---:|
-| <img src="./docs/screenshots/01-onboarding.png" width="200" alt="Onboarding"> | <img src="./docs/screenshots/02-queue.png" width="200" alt="Queue"> | <img src="./docs/screenshots/03-job.png" width="200" alt="Job (navigate · QR · live map · chat)"> |
-| **Earnings** | **Settings** | **Notifications** |
-| <img src="./docs/screenshots/04-earnings.png" width="200" alt="Earnings"> | <img src="./docs/screenshots/05-settings.png" width="200" alt="Settings (Maps/Waze)"> | <img src="./docs/screenshots/06-notifications.png" width="200" alt="Notifications"> |
+| <img src="./docs/screenshots/02-queue.png" width="230" alt="Queue of reservations, nearest first" /> | <img src="./docs/screenshots/03-job.png" width="230" alt="Reservation with route, map and chat" /> | <img src="./docs/screenshots/08-walkin.png" width="230" alt="Renting a kit to a walk-in traveller" /> |
+| **Earnings** | **Settings** | **Inbox** |
+| <img src="./docs/screenshots/04-earnings.png" width="230" alt="Earnings" /> | <img src="./docs/screenshots/05-settings.png" width="230" alt="Settings: Maps or Waze" /> | <img src="./docs/screenshots/06-notifications.png" width="230" alt="Notifications" /> |
 
-## Features (live)
-
-- 🧭 **Onboarding** (content-driven, E2) + white-label theme read from `tenants.theme` (E1).
-- 📋 **Job queue** — open/active jobs, nearest first, with per-job earnings and "assigned to you".
-- ✅ **Accept & fulfil** — accept a job, then advance it through the **reservation state machine**
-  (dispatched → picked up → active → return → returned); illegal transitions are rejected server-side.
-- 🗺️ **Navigate** — one tap to **Google Maps or Waze** (user setting, E7) to the spot or delivery address.
-- 📦 **QR handover** — scan to hand over and to process returns (releases the deposit).
-- 📍 **Live tracking** — broadcast location during delivery; the customer app tracks it in real time (Leaflet/OSM map).
-- 💬 **Chat** — message the traveller (resource-scoped: only the job's customer + agent).
-- 💸 **Earnings** — take-rate payouts per completed job, by currency.
-- 🧰 **Provider type** — choose **fixed spot** vs **flexible agent** and the **capabilities** you offer (handover / intake / delivery / pickup / storage); each gates the fees you can earn (E10).
-
-## Tech stack
-
-Expo + Expo Router + React Native Web · Convex (`convex/react`, shared real-time backend) ·
-Leaflet/OpenStreetMap (web map) · Zustand · TypeScript. Design tokens are vendored from
-`@rebound/ui` (the satellite will consume the published package once it ships).
-
-## Getting started
-
-> **Standing up your supply side (B2B)?** See [`docs/SETUP.md`](docs/SETUP.md) — point at your backend,
-> provision agents/spots/hosts (RBAC + capabilities), run the QR handover/return + host walk-in flow, deploy.
-> Rollout cadence: the **30/60/90 Launch Playbook** in the `travel-rescue-ecosystem` bundle.
+## Run it
 
 ```bash
-# 1) Start the canonical backend (from the travel-rescue-customer repo):
-#    CONVEX_AGENT_MODE=anonymous pnpm --filter @rebound/backend dev   # http://127.0.0.1:3210
-#    pnpm --filter @rebound/backend seed
-
-# 2) Run the agent app (this repo):
-pnpm install
-EXPO_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 npx expo start --web --port 8082   # e-mailed links point at this port locally
+npm install
+EXPO_PUBLIC_CONVEX_URL=http://127.0.0.1:3210 npm run web    # against a local backend
+npm run typecheck
 ```
 
-**Signing in.** People sign in with an e-mail address and a password, or with a link e-mailed to
-them (Google and Apple appear when the backend has credentials for them). An account has work in
-this app only after the operator has invited its address as agent, spot owner or host — from **Admin → Users &
-access**, or from the command line — and the person has accepted; until then the app says so and
-shows any invitation that is waiting. On a backend with the demo switched on
-(`pnpm --filter @rebound/backend dev:env`), the sign-in screen also offers a shared demo account
-as an agent, a host or hub staff. The app never tells the backend who is using it: the backend works that out from
-the session on every call.
+The backend runs from [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer)
+(see its *Run it*). A browser journey for this app — sign-in, invitation, hand-over with seal
+check, return, walk-in — is `node e2e/live/partner.cjs` there. The typed API in
+[`lib/convexApi.ts`](./lib/convexApi.ts) is generated; never edit it by hand.
 
-## Shared with the other provider apps
+## The platform
 
-The partner, driver and servicer apps are three apps with one sign-in layer. These files are the
-same in all three, copied — not edited per app:
+One Convex backend, owned by [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer), and the
+apps around it. Each app is its own repository and talks to the backend through one typed
+API file generated from the backend (261 public functions).
 
-| What | Files |
-|---|---|
-| Sign-in and the session | `lib/auth.tsx`, `lib/nav.ts`, `lib/errors.ts`, `app/signin.tsx`, `app/auth/*` |
-| The gate in front of every work screen | `components/Gate.tsx`, `app/(work)/_layout.tsx`, `components/RouteError.tsx` |
-| Account | `app/(work)/account.tsx`, `security.tsx`, `settings.tsx`, `notifications.tsx`, `components/Invitations.tsx` |
-| Frame and pieces | `components/Header.tsx`, `ui.tsx`, `forms.tsx`, `AuthShell.tsx`, `PageHeader.tsx`, `lib/theme.tsx`, `store/appStore.ts` |
-| Translations | `lib/locale/*` (original: `travel-rescue-customer/packages/i18n`) |
-| The backend's typed API | `lib/convexApi.ts` (generated: `pnpm api --sync` in `travel-rescue-customer`) |
+| Repository | For | Built with | What it does |
+|---|---|---|---|
+| [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer) | Travellers | Expo (iOS · Android · web) | customer app + backend |
+| **travel-rescue-partner** (this repo) | Rescue points: spot owners, agents, hosts | Expo (mobile) | rescue points |
+| [travel-rescue-driver](https://github.com/plinkdev1/travel-rescue-driver) | Couriers | Expo (mobile) | delivery and returns |
+| [travel-rescue-servicer](https://github.com/plinkdev1/travel-rescue-servicer) | Service partners | Expo (mobile) | inspection and refurbishment |
+| [travel-rescue-admin](https://github.com/plinkdev1/travel-rescue-admin) | Operators and brand partners | Next.js (web) | Admin and brand console |
+| [travel-rescue-internal-ops](https://github.com/plinkdev1/travel-rescue-internal-ops) | Platform staff | Vite (web) | Internal operations console |
+| [travel-rescue-operator-toolkit](https://github.com/plinkdev1/travel-rescue-operator-toolkit) | New operators | Vite (web) | Operator toolkit |
+| [travel-rescue-website](https://github.com/plinkdev1/travel-rescue-website) | Visitors | Vite (web) | two editions |
 
-Everything that differs between the apps is in **`lib/app.ts`**: which app this is, the permission
-its work needs, its header tabs and colour, its demo accounts.
+The same apps ship as a second brand, **Rebound**, in
+[rebound-ecosystem-bundle](https://github.com/plinkdev1/rebound-ecosystem-bundle); everything visual comes from the
+tenant's theme, so a new edition is configuration, not a fork. The whole family, with a
+screenshot tour of every surface, is in [travel-rescue-ecosystem](https://github.com/plinkdev1/travel-rescue-ecosystem).
 
-To change a shared file, change it in `travel-rescue-partner` and run `pnpm shared` in
-`travel-rescue-customer`; `pnpm shared --check` fails when a copy has drifted. A change made
-directly in another app's copy is overwritten by the next sync.
+## Where it stands
 
-## Scripts
+What is verified:
 
-| Command | Description |
-|---------|-------------|
-| `pnpm web` | Run the app (Expo web) |
-| `pnpm export:web` | Export the web build to `dist/` |
-| `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm release` | Build a versioned source ZIP into `releases/` |
+- The backend's 279 tests in 58 files run in memory with `convex-test`, and the type
+  checker passes in every app.
+- Real browser journeys drive the customer, partner, driver, servicer and admin apps against a
+  local backend: sign in, invitations, hand-overs, deliveries, inspections, money actions.
+- Sign-in is real (Convex Auth): every function finds the caller from the session, never from
+  an argument; each app has its own sign-in; staff join by invitation only.
 
-## License
+What is not done yet, on purpose and in writing
+([audit](https://github.com/plinkdev1/travel-rescue-customer/blob/main/docs/AUDIT-2026-11.md)):
 
-Proprietary — © 2026. No third-party trademarks or luggage-storage platforms IP are used.
+- **Payments are simulated.** Stripe Connect is the proposed provider, pending the owner's
+  decision; exactly one provider is ever active per operator.
+- **Third-party keys are obfuscated, not encrypted**, in the Integrations table. Real
+  encryption comes before any real key is stored.
+- Tenant separation and money handling are being hardened in the order the audit sets.
 
-## 🎥 Walkthrough
+## Ownership
 
-A screen recording of the main flows is committed at
-[`docs/videos/partner-walkthrough.webm`](docs/videos/partner-walkthrough.webm) (396K). GitHub shows a **View raw**
-download for `.webm` files — click through to download and play. _(Optional: host it on YouTube/Loom and paste the
-link in the table below for an inline player.)_
-
-| Demo | What it shows | Hosted |
-|---|---|---|
-| **Partner (node operator) app** | Queue → **node-operator station** (sealed dispense / receive with seal scan; the never-open rule for sealed-only nodes) → earnings | _(add link)_ |
-
-## 📄 Ownership & license
-
-Proprietary software. Intellectual property is **retained by [Developer]**; **[Client]** holds a
-**perpetual license** to run, modify, and deploy it (see [`LICENSE`](LICENSE)). Your deployment, data,
-keys, and branding are yours. The builder's involvement ends at handover; ongoing support is a separate,
-optional contract. Full statement: [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md).
-
-## Status & roadmap
-
-**node-operator app — feature-complete PoC** (v0.9.1). Part of the Travel Rescue ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`travel-rescue-customer/ROADMAP.md`**.
-
-- **Shipped here:** onboarding, job queue, QR handover/return, sealed dispense/receive station, walk-in host flow, live tracking, chat, earnings.
-- **Ahead (tracked centrally):** real auth, real payment capture, native mobile builds, and the trust/safety/compliance + testing/docs hardening backlog; plus the per-capability earnings preview from `feeConfig`.
+© 2026 [plinkdev1](https://github.com/plinkdev1). All rights reserved. Shared for evaluation as a proof of concept;
+no licence to use, copy or deploy it is granted without written permission. Brand names inside
+the kits are fictional stand-ins. Payment-scheme and other third-party marks belong to their
+owners and appear only to show accepted payment methods.
