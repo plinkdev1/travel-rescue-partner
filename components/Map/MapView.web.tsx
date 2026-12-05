@@ -15,7 +15,7 @@ function pin(color: string, kind?: string): string {
   return `<div style="width:38px;height:38px;border-radius:999px;background:${color};border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(22,22,26,.3)"><svg width="20" height="20" viewBox="0 0 24 24">${glyph}</svg></div>`;
 }
 
-export default function MapView({ center, zoom = 14, markers, tint = "#4F46E5" }: MapViewProps) {
+export default function MapView({ center, zoom = 14, markers, tint = "#FF5A1F" }: MapViewProps) {
   const elRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<any>(null);
   const layerRef = useRef<any>(null);

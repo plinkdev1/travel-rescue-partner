@@ -8,16 +8,16 @@ import { useQuery } from "convex/react";
 import { api } from "./api";
 
 export const baseColors = {
-  brand: { primary: "#4F46E5", primaryPressed: "#4338CA", cta: "#5B52F0", onPrimary: "#FFFFFF" },
-  accent: { plum: "#5C1A46", plumOnLavTile: "#E9E5FB" },
-  surface: { lavender: "#ECEAFE", page: "#FFFFFF", muted: "#F4F5F7" },
-  text: { ink: "#16161A", secondary: "#6E7079" },
+  brand: { primary: "#FF5A1F", primaryPressed: "#E2480F", cta: "#141414", onPrimary: "#FFFFFF" },
+  accent: { plum: "#2A2420", plumOnLavTile: "#FFE4D6" },
+  surface: { lavender: "#FFF1E9", page: "#FFFFFF", muted: "#F1F0EC" },
+  text: { ink: "#141414", secondary: "#6B6862" },
   success: { text: "#1E8A5F", pillBg: "#CDEFD8", pillText: "#0E7A43" },
   rating: { amber: "#F4A52A" },
 };
 
 export const typography = {
-  fontFamily: { display: "Hanken Grotesk", body: "Hanken Grotesk" },
+  fontFamily: { display: "Archivo", body: "Inter Tight" },
   scale: {
     display: { size: 36, lineHeight: 40, weight: "900" },
     h1: { size: 30, lineHeight: 36, weight: "900" },
@@ -34,7 +34,7 @@ export const typography = {
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, gutter: 20 };
 export const radii = { pill: 999, card: 20, tile: 16, sheet: 24 };
 export const elevation = {
-  card: { shadowColor: "#16161A", shadowOpacity: 0.06, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  card: { shadowColor: "#141414", shadowOpacity: 0.06, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
 };
 
 export type ResolvedTheme = {
