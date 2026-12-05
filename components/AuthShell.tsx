@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { APP } from "../lib/app";
 import { useT } from "../lib/i18n";
 import { useBrand, useTheme } from "../lib/theme";
+import { BackendSwitch } from "./BackendSwitch";
 import { Body, Heading } from "./ui";
 
 export function AuthShell({
@@ -59,6 +60,7 @@ export function AuthShell({
             {subtitle ? <Body size="bodyLg">{subtitle}</Body> : null}
           </View>
           {children}
+          <BackendSwitch />
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

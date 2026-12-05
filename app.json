@@ -1,14 +1,44 @@
 {
   "expo": {
     "name": "Travel Rescue Partner",
-    "slug": "rebound-partner",
+    "slug": "travel-rescue-partner",
     "scheme": "reboundpartner",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFFFFF",
-    "web": { "bundler": "metro", "output": "single" },
-    "plugins": ["expo-router"],
-    "experiments": { "typedRoutes": true }
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "owner": "plinkdev",
+    "android": {
+      "package": "dev.plinkdev.travelrescue.partner"
+    },
+    "ios": {
+      "bundleIdentifier": "dev.plinkdev.travelrescue.partner"
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "145e5350-820b-4195-aa7e-f5bcb8152039"
+      }
+    }
   }
 }
