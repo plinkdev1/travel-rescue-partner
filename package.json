@@ -1,6 +1,6 @@
 {
   "name": "@rebound/partner",
-  "version": "0.10.0-dev.6",
+  "version": "0.10.0-dev.7",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "main": "expo-router/entry",
